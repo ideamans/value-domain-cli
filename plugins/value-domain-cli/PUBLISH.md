@@ -33,7 +33,7 @@ Use the `marketplace-register` skill — public repositories go to
 
 ```
 /plugin marketplace add ideamans/claude-public-plugins
-/plugin install value-domain-cli@ideamans-public
+/plugin install value-domain-cli@ideamans-plugins
 /vd-usage
 ```
 

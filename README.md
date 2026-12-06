@@ -63,7 +63,7 @@ Claude Code ではプラグインとして入れられます。
 
 ```
 /plugin marketplace add ideamans/claude-public-plugins
-/plugin install value-domain-cli@ideamans-public
+/plugin install value-domain-cli@ideamans-plugins
 ```
 
 `vd-usage`（使い方）と `vd-install`（インストール）の2つのスキルが入ります。
