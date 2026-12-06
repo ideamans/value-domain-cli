@@ -1,0 +1,22 @@
+{
+  "name": "value-domain-cli",
+  "description": "Adds /vd-usage and /vd-install skills for the Value Domain (バリュードメイン) API: list domains, edit DNS records one at a time, change nameservers, check renewals and expirations, transfers, Whois, free DNS, Core Server and VALUE-IP.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ideamans Inc.",
+    "email": "support@ideamans.com"
+  },
+  "homepage": "https://github.com/ideamans/value-domain-cli",
+  "repository": "https://github.com/ideamans/value-domain-cli",
+  "license": "MIT",
+  "keywords": [
+    "value-domain",
+    "valuedomain",
+    "dns",
+    "domain",
+    "registrar",
+    "cli",
+    "llm",
+    "agent"
+  ]
+}

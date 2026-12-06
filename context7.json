@@ -1,0 +1,20 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "vd — Value Domain (バリュードメイン) API CLI",
+  "description": "A non-interactive command-line tool for the Value Domain (value-domain.com, バリュードメイン) registrar API: list domains and expiration dates, edit DNS records one at a time without wiping the zone, change nameservers, auto-renewal, renewals, transfers and transfer locks, Whois contacts, DNSSEC, private nameservers, free DNS zones, Core Server and VALUE-IP, plus a raw `vd api` escape hatch. Outputs text or JSON and embeds its full agent reference behind `vd llm`.",
+  "folders": ["internal/llmdocs"],
+  "excludeFolders": ["plugins", ".github"],
+  "excludeFiles": [],
+  "rules": [
+    "Value Domain stores a domain's DNS as ONE text blob (`records`, one `<type> <name> <value>` per line) and PUT /domains/{domain}/dns replaces all of it. Change single records with `vd dns add` / `vd dns remove`, which read, edit and write back; never PUT one record through `vd api`.",
+    "Value Domain DNS records only take effect when the domain is delegated to Value Domain nameservers (ns_type valuedomain1 = ns1-5.value-domain.com, valuedomain11 = ns11-13.value-domain.com). GET /dns returns valuedomain11 content even when the domain is delegated elsewhere; check `vd nameservers get <domain>` first.",
+    "In list responses `paging.max` is the TOTAL item count, not the page count. Without `--all` only the API's default page is returned.",
+    "Renewals, registrations, transfers, server creation and VALUE-IP orders bill the account and refuse to run without `--yes`. Use `--dry-run` first; it prints the request and the account (`auth: profile:<name>`) without sending.",
+    "Writes are never retried, even on timeouts, because a renewal may already have been charged. Check `vd logs list --order desc` before re-running.",
+    "HTTP 500 'Error 1 has occurred.' means the domain has expired, not a server fault; it is not retried. A domain missing from the account is HTTP 400 'domainname is invalid.', not 404.",
+    "The list endpoint GET /domains/nameserver can return empty nameserver slots for domains that do have nameservers; use the per-domain `vd nameservers get <domain>`. Nameserver arrays are padded with empty strings, which vd removes.",
+    "Credentials: VALUE_DOMAIN_API_KEY (aliases VALUEDOMAIN_API_KEY, VD_API_KEY) or profiles under ~/.config/value-domain/. An explicitly named profile (--profile or VD_PROFILE) beats the environment variable. Verify with `vd auth status --verify`.",
+    "Transfer authcodes and dynamic-DNS passwords are masked in every output format unless `--reveal` is passed.",
+    "Always pass `--format json` when parsing; text tables truncate cells. The embedded reference is in Japanese because the service is Japanese: read `vd llm` or `vd llm --format json`."
+  ]
+}
